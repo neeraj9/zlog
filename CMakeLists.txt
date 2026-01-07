@@ -34,10 +34,19 @@ SET(ZLOG_SO_VERSION ${CPACK_PACKAGE_VERSION_MAJOR})
 
 message(STATUS "platform : ${CMAKE_SYSTEM}")
 
-add_definitions("-g -Wall -Wstrict-prototypes")
-set(CMAKE_C_FLAGS "-std=c99 -pedantic -D_DEFAULT_SOURCE")
-set(CMAKE_C_FLAGS_DEBUG "-ggdb3 -DDEBUG")
-set(CMAKE_C_FLAGS_RELEASE "-O2")
+if (MSVC)
+    # Windows-specific compiler flags for MSVC
+    add_definitions("/W3")
+    set(CMAKE_C_FLAGS "/D_DEFAULT_SOURCE")
+    set(CMAKE_C_FLAGS_DEBUG "/Zi /DDEBUG")
+    set(CMAKE_C_FLAGS_RELEASE "/O2")
+else ()
+    # Unix/Linux compiler flags for GCC/Clang or Clang on Windows
+    add_definitions("-g -Wall -Wstrict-prototypes")
+    set(CMAKE_C_FLAGS "-std=c99 -pedantic -D_DEFAULT_SOURCE")
+    set(CMAKE_C_FLAGS_DEBUG "-ggdb3 -DDEBUG")
+    set(CMAKE_C_FLAGS_RELEASE "-O2")
+endif ()
 
 if (WIN32)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DWINVER=0x0500 -D_WIN32_WINNT=0x0500 ")
